@@ -1,0 +1,82 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique identifier for the user" },
+        "displayName": { "type": "string", "description": "User's display name" },
+        "email": { "type": "string", "description": "User's email address" },
+        "photoURL": { "type": "string", "description": "URL to user's profile photo" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "createdAt"]
+    },
+    "Trip": {
+      "title": "Trip",
+      "description": "A shared trip or group for expense tracking",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "description": "Name of the trip/group" },
+        "description": { "type": "string", "description": "Brief description of the trip" },
+        "ownerId": { "type": "string", "description": "UID of the trip creator" },
+        "members": { "type": "array", "description": "List of member UIDs" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "ownerId", "members", "createdAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "A specific expense recorded within a trip",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "tripId": { "type": "string" },
+        "description": { "type": "string", "description": "What the expense was for" },
+        "amount": { "type": "number", "description": "Total amount paid" },
+        "paidBy": { "type": "string", "description": "UID of the person who paid" },
+        "splitBetween": { "type": "array", "description": "List of member UIDs sharing the cost" },
+        "notes": { "type": "string", "description": "Optional notes/comments" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string" }
+      },
+      "required": ["tripId", "description", "amount", "paidBy", "splitBetween", "timestamp", "createdBy"]
+    },
+    "Blog": {
+      "title": "Blog",
+      "description": "Travel logs or blog posts",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string", "description": "Markdown content" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "tripId": { "type": "string", "description": "Optional link to a trip" }
+      },
+      "required": ["title", "content", "authorId", "authorName", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/trips/{tripId}": {
+      "schema": "Trip",
+      "description": "Shared trips"
+    },
+    "/trips/{tripId}/expenses/{expenseId}": {
+      "schema": "Expense",
+      "description": "Expenses within a trip"
+    },
+    "/blogs/{blogId}": {
+      "schema": "Blog",
+      "description": "Blog posts and trip logs"
+    }
+  }
+}
